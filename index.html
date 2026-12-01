@@ -1108,6 +1108,182 @@
                         </p>
                     </div>
                 </div>
+
+                <!-- Penjelasan Teknis (Accordion) -->
+                <div class="mt-16 lg:mt-24">
+                    <div
+                        class="flex flex-col gap-2 border-b border-gray-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-brand-900">Penjelasan Teknis</h3>
+                            <p class="mt-1 text-sm text-gray-500">Konsep React di balik aplikasi ini — klik tiap topik
+                                untuk membuka.</p>
+                        </div>
+                        <span class="font-mono text-xs uppercase tracking-wider text-gray-400">04 topik</span>
+                    </div>
+
+                    <div class="divide-y divide-gray-200 border-b border-gray-200">
+                        <!-- 01 Komponen React -->
+                        <details class="group" open>
+                            <summary
+                                class="flex cursor-pointer items-center justify-between gap-6 py-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-4">
+                                <span class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs font-medium text-gray-400">01</span>
+                                    <span
+                                        class="text-base md:text-lg font-semibold text-brand-900 transition-colors group-hover:text-brand-800">Komponen
+                                        React</span>
+                                </span>
+                                <svg class="accordion-chevron h-5 w-5 flex-none text-gray-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </summary>
+                            <div class="accordion-body pb-6 md:pl-9">
+                                <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-gray-600">
+                                    <p>
+                                        Antarmuka dipecah menjadi <strong>13 komponen UI</strong> di folder
+                                        <code>src/components/</code>, dengan <code>App</code> sebagai komponen akar di
+                                        <code>src/App.tsx</code>. Contohnya <code>Navbar</code>, <code>Hero</code>,
+                                        <code>ProductList</code>, <code>ProductCard</code>, <code>ProductDetail</code>,
+                                        <code>SearchBar</code>, <code>CategoryFilter</code>, dan <code>SortSelect</code>.
+                                    </p>
+                                    <p>
+                                        Komponen kecil seperti <code>Button</code>, <code>Badge</code>, dan
+                                        <code>HeartIcon</code> dipakai ulang di beberapa tempat. <code>ProductCard</code>
+                                        dirender berulang dari data produk dengan <code>map()</code> dan
+                                        <code>key={product.id}</code>, sehingga satu kartu cukup ditulis sekali.
+                                    </p>
+                                    <p>
+                                        Setiap komponen disimpan di file sendiri agar mudah dicari, diubah, dan diuji.
+                                        Komponen hanya menerima data lewat props dan mengirim aksi lewat callback — tidak
+                                        ada komponen anak yang mengubah state induk secara langsung.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 02 Props -->
+                        <details class="group">
+                            <summary
+                                class="flex cursor-pointer items-center justify-between gap-6 py-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-4">
+                                <span class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs font-medium text-gray-400">02</span>
+                                    <span
+                                        class="text-base md:text-lg font-semibold text-brand-900 transition-colors group-hover:text-brand-800">Props</span>
+                                </span>
+                                <svg class="accordion-chevron h-5 w-5 flex-none text-gray-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </summary>
+                            <div class="accordion-body pb-6 md:pl-9">
+                                <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-gray-600">
+                                    <p>
+                                        Props adalah data yang dikirim komponen induk ke komponen anak. <code>App</code>
+                                        menyimpan state utama, lalu mengirim <code>products</code>,
+                                        <code>searchQuery</code>, <code>favorites</code>, dan beberapa callback ke
+                                        <code>ProductList</code>.
+                                    </p>
+                                    <p>
+                                        <code>ProductList</code> meneruskan sebagian props itu ke setiap
+                                        <code>ProductCard</code>: <code>product</code>, <code>isFavorite</code>,
+                                        <code>onToggleFavorite</code>, dan <code>onOpenDetail</code>. Dengan begitu kartu
+                                        tidak perlu tahu dari mana data berasal.
+                                    </p>
+                                    <p>
+                                        Saat tombol hati diklik, <code>ProductCard</code> memanggil
+                                        <code>onToggleFavorite(product.id)</code>. Callback tersebut milik
+                                        <code>App</code>, jadi <code>App</code> yang mengubah state
+                                        <code>favorites</code> dan tampilan diperbarui otomatis. Tipe props ditulis lewat
+                                        interface TypeScript seperti <code>ProductCardProps</code>, sehingga kesalahan
+                                        tipe terdeteksi saat build.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 03 State -->
+                        <details class="group">
+                            <summary
+                                class="flex cursor-pointer items-center justify-between gap-6 py-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-4">
+                                <span class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs font-medium text-gray-400">03</span>
+                                    <span
+                                        class="text-base md:text-lg font-semibold text-brand-900 transition-colors group-hover:text-brand-800">State</span>
+                                </span>
+                                <svg class="accordion-chevron h-5 w-5 flex-none text-gray-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </summary>
+                            <div class="accordion-body pb-6 md:pl-9">
+                                <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-gray-600">
+                                    <p>
+                                        Ada lima state utama di <code>App</code>: <code>searchQuery</code>,
+                                        <code>selectedCategory</code>, <code>sortBy</code>, <code>favorites</code>, dan
+                                        <code>selectedProduct</code>. Semuanya dibuat dengan <code>useState</code>;
+                                        setiap perubahan state memicu render ulang komponen yang memakainya.
+                                    </p>
+                                    <p>
+                                        Daftar produk yang tampil bukan state terpisah, melainkan <em>derived state</em>
+                                        yang dihitung dengan <code>useMemo</code> dari pencarian, kategori, dan urutan.
+                                        Perhitungan hanya diulang saat salah satu dari tiga nilai itu berubah, bukan pada
+                                        setiap render.
+                                    </p>
+                                    <p>
+                                        <code>favorites</code> menyimpan array id produk, sedangkan
+                                        <code>selectedProduct</code> bernilai <code>null</code> saat modal tertutup dan
+                                        berisi objek produk saat modal dibuka. State lokal juga dipakai di dalam
+                                        komponen, misalnya untuk status fokus atau buka-tutup elemen.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 04 Event Handling -->
+                        <details class="group">
+                            <summary
+                                class="flex cursor-pointer items-center justify-between gap-6 py-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-4">
+                                <span class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs font-medium text-gray-400">04</span>
+                                    <span
+                                        class="text-base md:text-lg font-semibold text-brand-900 transition-colors group-hover:text-brand-800">Event
+                                        Handling</span>
+                                </span>
+                                <svg class="accordion-chevron h-5 w-5 flex-none text-gray-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </summary>
+                            <div class="accordion-body pb-6 md:pl-9">
+                                <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-gray-600">
+                                    <p>
+                                        Input pencarian adalah <em>controlled component</em>: nilainya diikat dengan
+                                        <code>value={value}</code> dan setiap ketikan memanggil
+                                        <code>onChange(event.target.value)</code> untuk memperbarui state di
+                                        <code>App</code>. Tombol hapus teks hanya muncul saat input tidak kosong.
+                                    </p>
+                                    <p>
+                                        Tombol hati memanggil <code>onToggleFavorite(id)</code> untuk menambah atau
+                                        menghapus favorit. Tombol reset mengembalikan pencarian, kategori, dan urutan ke
+                                        nilai awal. Tombol “Jelajahi katalog” memanggil <code>scrollIntoView</code> agar
+                                        halaman bergulir ke bagian katalog.
+                                    </p>
+                                    <p>
+                                        Modal detail menangani event keyboard: tombol <code>Escape</code> menutup modal,
+                                        klik latar juga menutup, dan fokus dipindahkan ke tombol tutup saat modal
+                                        terbuka. Semua handler diberi nama jelas seperti <code>handleChange</code>,
+                                        <code>toggleFavorite</code>, dan <code>resetFilters</code> agar alurnya mudah
+                                        dibaca.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1230,6 +1406,227 @@
                             <span class="hidden sm:inline font-mono">Responsif 390–1440 px</span>
                         </figcaption>
                     </figure>
+                </div>
+
+                <!-- Penjelasan Teknis (Accordion) -->
+                <div class="mt-16 lg:mt-24">
+                    <div
+                        class="flex flex-col gap-2 border-b border-gray-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-brand-900">Penjelasan Teknis</h3>
+                            <p class="mt-1 text-sm text-gray-500">Konsep di balik aplikasi ini — klik tiap topik untuk
+                                membuka.</p>
+                        </div>
+                        <span class="font-mono text-xs uppercase tracking-wider text-gray-400">05 topik</span>
+                    </div>
+
+                    <div class="divide-y divide-gray-200 border-b border-gray-200">
+                        <!-- 01 Routing -->
+                        <details class="group" open>
+                            <summary
+                                class="flex cursor-pointer items-center justify-between gap-6 py-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-4">
+                                <span class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs font-medium text-gray-400">01</span>
+                                    <span
+                                        class="text-base md:text-lg font-semibold text-brand-900 transition-colors group-hover:text-brand-800">Routing</span>
+                                </span>
+                                <svg class="accordion-chevron h-5 w-5 flex-none text-gray-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </summary>
+                            <div class="accordion-body pb-6 md:pl-9">
+                                <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-gray-600">
+                                    <p>
+                                        Aplikasi memakai <strong>React Router</strong> dengan <em>nested route</em>.
+                                        <code>Layout</code> berisi Navbar, <code>&lt;Outlet /&gt;</code>, dan Footer,
+                                        sehingga semua halaman otomatis memakai kerangka yang sama tanpa reload.
+                                    </p>
+                                    <p>
+                                        Route yang tersedia: <code>/</code> untuk beranda, <code>/film</code> untuk
+                                        katalog, <code>/film/:id</code> untuk detail film, <code>/watchlist</code>,
+                                        <code>/tentang</code>, dan <code>*</code> untuk halaman 404. Halaman detail
+                                        membaca <code>id</code> dari URL lewat <code>useParams()</code>.
+                                    </p>
+                                    <p>
+                                        Filter katalog disimpan di URL dengan <code>useSearchParams</code>
+                                        (<code>q</code>, <code>genre</code>, <code>sort</code>, <code>page</code>), jadi
+                                        hasil pencarian bisa di-refresh atau dibagikan tanpa kehilangan konteks.
+                                        <code>NavLink</code> menandai menu aktif, dan <code>vercel.json</code> mengarahkan
+                                        semua path ke <code>index.html</code> agar refresh di route dalam tetap bekerja.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 02 State Management -->
+                        <details class="group">
+                            <summary
+                                class="flex cursor-pointer items-center justify-between gap-6 py-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-4">
+                                <span class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs font-medium text-gray-400">02</span>
+                                    <span
+                                        class="text-base md:text-lg font-semibold text-brand-900 transition-colors group-hover:text-brand-800">State
+                                        Management</span>
+                                </span>
+                                <svg class="accordion-chevron h-5 w-5 flex-none text-gray-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </summary>
+                            <div class="accordion-body pb-6 md:pl-9">
+                                <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-gray-600">
+                                    <p>
+                                        Lima jenis state dipakai sesuai kebutuhannya: <strong>local</strong> dengan
+                                        <code>useState</code> (misalnya status menu mobile), <strong>global</strong>
+                                        lewat <code>WatchlistContext</code> dan <code>useWatchlist()</code>,
+                                        <strong>server</strong> lewat <code>useFetch</code>, <strong>URL</strong> lewat
+                                        <code>useSearchParams</code>, dan <strong>form</strong> pada
+                                        <code>WatchlistForm</code>.
+                                    </p>
+                                    <p>
+                                        Watchlist disimpan sebagai global state agar bisa diakses dari navbar, kartu
+                                        film, halaman detail, dan halaman watchlist. Isinya disinkronkan ke
+                                        <code>localStorage</code> dengan key <code>movie-explorer-watchlist-v1</code>,
+                                        sehingga data tetap ada setelah halaman dimuat ulang.
+                                    </p>
+                                    <p>
+                                        State server dikelola <code>useFetch</code> yang menyediakan
+                                        <code>data</code>, <code>isLoading</code>, <code>error</code>, dan
+                                        <code>retry</code>, serta memakai <code>AbortController</code> agar hasil request
+                                        lama tidak menimpa hasil terbaru. State form divalidasi sebelum disimpan: film
+                                        wajib dipilih, catatan 10–500 karakter, dan rating 1–10.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 03 API -->
+                        <details class="group">
+                            <summary
+                                class="flex cursor-pointer items-center justify-between gap-6 py-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-4">
+                                <span class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs font-medium text-gray-400">03</span>
+                                    <span
+                                        class="text-base md:text-lg font-semibold text-brand-900 transition-colors group-hover:text-brand-800">API</span>
+                                </span>
+                                <svg class="accordion-chevron h-5 w-5 flex-none text-gray-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </summary>
+                            <div class="accordion-body pb-6 md:pl-9">
+                                <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-gray-600">
+                                    <p>
+                                        Semua request ke TMDB dipusatkan di <code>src/services/</code>
+                                        (<code>api.ts</code> dan <code>movieService.ts</code>); komponen tidak memanggil
+                                        <code>fetch</code> secara langsung. API key dibaca dari environment variable
+                                        <code>VITE_TMDB_API_KEY</code> agar tidak ditulis di dalam source code.
+                                    </p>
+                                    <p>
+                                        Endpoint yang dipakai: trending mingguan, discover film, pencarian, detail film,
+                                        dan daftar genre. <code>discover</code> menangani genre, urutan, dan pagination di
+                                        sisi server, sedangkan endpoint pencarian TMDB tidak mendukung genre dan
+                                        <code>sort_by</code> — karena itu keduanya difilter di browser pada hasil halaman
+                                        tersebut, dengan catatan yang ditampilkan di UI.
+                                    </p>
+                                    <p>
+                                        Selama data dimuat, UI menampilkan skeleton <code>Loader</code>. Jika gagal,
+                                        <code>ErrorMessage</code> muncul dengan tombol “Coba lagi”; jika hasil kosong,
+                                        <code>EmptyState</code> memberi penjelasan dan aksi lanjutan.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 04 Custom Hooks -->
+                        <details class="group">
+                            <summary
+                                class="flex cursor-pointer items-center justify-between gap-6 py-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-4">
+                                <span class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs font-medium text-gray-400">04</span>
+                                    <span
+                                        class="text-base md:text-lg font-semibold text-brand-900 transition-colors group-hover:text-brand-800">Custom
+                                        Hooks</span>
+                                </span>
+                                <svg class="accordion-chevron h-5 w-5 flex-none text-gray-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </summary>
+                            <div class="accordion-body pb-6 md:pl-9">
+                                <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-gray-600">
+                                    <p>
+                                        Ada tujuh custom hook di <code>src/hooks/</code>:
+                                        <code>useFetch</code>, <code>useDebounce</code>, <code>useMovies</code>,
+                                        <code>useMovieDetail</code>, <code>useGenres</code>,
+                                        <code>useWatchlist</code>, dan <code>useLocalStorage</code>.
+                                    </p>
+                                    <p>
+                                        <code>useFetch</code> menangani server state umum, <code>AbortController</code>,
+                                        dan retry. <code>useDebounce</code> menunda nilai pencarian agar request tidak
+                                        dikirim pada setiap ketikan. <code>useMovies</code> menggabungkan
+                                        search/discover, debounce, filter dan urutan di sisi klien, serta pagination.
+                                    </p>
+                                    <p>
+                                        <code>useMovieDetail</code> mengambil detail berdasarkan <code>id</code> dari URL
+                                        dan memvalidasi id sebelum request. <code>useGenres</code> menyediakan daftar
+                                        genre untuk filter, <code>useWatchlist</code> menjadi jalan pintas ke Context,
+                                        dan <code>useLocalStorage</code> menyinkronkan state ke penyimpanan browser dengan
+                                        penanganan <code>try/catch</code>.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 05 Struktur Folder -->
+                        <details class="group">
+                            <summary
+                                class="flex cursor-pointer items-center justify-between gap-6 py-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-4">
+                                <span class="flex items-baseline gap-4">
+                                    <span class="font-mono text-xs font-medium text-gray-400">05</span>
+                                    <span
+                                        class="text-base md:text-lg font-semibold text-brand-900 transition-colors group-hover:text-brand-800">Struktur
+                                        Folder</span>
+                                </span>
+                                <svg class="accordion-chevron h-5 w-5 flex-none text-gray-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </summary>
+                            <div class="accordion-body pb-6 md:pl-9">
+                                <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-gray-600">
+                                    <p>
+                                        Folder <code>src/</code> dipisahkan sesuai tanggung jawab:
+                                    </p>
+                                    <ul class="list-disc space-y-1 pl-5">
+                                        <li><code>components/</code> — komponen UI seperti MovieCard, Navbar, Loader,
+                                            ErrorMessage, EmptyState, dan WatchlistForm.</li>
+                                        <li><code>pages/</code> — halaman yang punya route: Home, Movies, MovieDetail,
+                                            Watchlist, About, dan NotFound.</li>
+                                        <li><code>layouts/</code> — Layout berisi Navbar, Outlet, dan Footer.</li>
+                                        <li><code>context/</code> — global state watchlist.</li>
+                                        <li><code>hooks/</code> — tujuh custom hook untuk logika stateful dan side effect.
+                                        </li>
+                                        <li><code>services/</code> — satu-satunya tempat request ke TMDB.</li>
+                                        <li><code>types/</code> dan <code>utils/</code> — interface TypeScript serta fungsi
+                                            murni seperti format tanggal, URL gambar, validasi, dan pengolahan watchlist.
+                                        </li>
+                                    </ul>
+                                    <p>
+                                        Pemisahan ini membuat alur kode mudah dilacak: services hanya mengambil data,
+                                        hooks mengelola state dan efek samping, components fokus merender props dan
+                                        event, sedangkan utils tetap bebas dari React sehingga mudah dipakai ulang.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
                 </div>
             </div>
         </section>
